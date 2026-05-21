@@ -2,6 +2,23 @@
 
 Secret-safe Railway MCP launcher and one-command installer for Codex, Claude Code, and Gemini CLI.
 
+## Why use this instead of the normal Railway MCP?
+
+Use the normal Railway MCP directly if you already have one AI client configured, you are comfortable managing Railway auth yourself, and you do not mind putting tokens or manual setup steps in your local config.
+
+Use `railway-mcp-autoauth` when you want the Railway MCP to be easy for other people, new machines, and fresh agent installs:
+
+- **One command per AI client**: install Railway MCP for Codex, Claude Code, or Gemini CLI without hand-editing config files.
+- **No tokens in agent config**: the registered MCP command is just `npx -y railway-mcp-autoauth`; Railway credentials are resolved at runtime.
+- **Works with Bitwarden**: point it at a Bitwarden item with `RAILWAY_BW_ITEM_ID`, `RAILWAY_BW_ITEM_NAME`, or `RAILWAY_BW_SEARCH`. If `bw-autounlock` exists, it uses that first.
+- **Works with Secret Service/keyring**: Linux users can store the token with `secret-tool` and keep secrets out of dotfiles.
+- **Interactive fresh-user auth**: if no token/keyring/Bitwarden secret or Railway CLI session exists, it starts `railway login --browserless`.
+- **Delegates to Railway's own MCP**: this is not a fork of Railway functionality. After auth is resolved, it runs `railway mcp`, so users keep the normal Railway MCP behavior.
+- **Better for public docs and teams**: README/install snippets can be shared publicly because they do not contain account-specific tokens or Bitwarden IDs.
+- **Tested clean-room install path**: the included walkthrough tests simulate fresh Codex, Claude, Gemini, and Railway CLIs and prove the install/auth/MCP-start path.
+
+In short: the normal Railway MCP gives the tools; this package makes install and auth reliable, secret-safe, and repeatable across agent CLIs.
+
 ## Install
 
 Use one of these commands on a fresh CLI install:
@@ -68,6 +85,31 @@ export RAILWAY_BW_SEARCH=railway
 ```
 
 If `bw-autounlock` is present, it is preferred over raw `bw`.
+
+Recommended Bitwarden pattern:
+
+1. Create a Bitwarden login item whose password is your Railway API token.
+2. Give it a clear name, for example `MCP - Railway`.
+3. Install with one of the commands above.
+4. Launch your MCP client with one of:
+
+```bash
+export RAILWAY_BW_ITEM_NAME="MCP - Railway"
+export RAILWAY_BW_ITEM_ID="<bitwarden-item-id>"
+```
+
+For public guides, prefer the item-name example and tell users to create their own Bitwarden item. Do not publish your real item ID unless it is only useful inside your own vault.
+
+## When should I still use the normal Railway MCP directly?
+
+Use the normal Railway MCP directly when:
+
+- you only need Railway in one local client;
+- you are already logged into Railway CLI and the client config is working;
+- you want the smallest possible dependency surface;
+- your organization already has its own secret-injection wrapper.
+
+This package is most useful for agent-heavy setups, public onboarding instructions, CI-like local automation, and teams that want a consistent install command without copying tokens into config files.
 
 ## Manual MCP Commands
 
