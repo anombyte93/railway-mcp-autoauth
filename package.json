@@ -1,0 +1,40 @@
+{
+  "name": "railway-mcp-autoauth",
+  "version": "0.1.0",
+  "description": "Secret-safe Railway MCP launcher and one-command installer for Codex, Claude Code, and Gemini CLI.",
+  "type": "module",
+  "bin": {
+    "railway-mcp-autoauth": "bin/railway-mcp-autoauth.js"
+  },
+  "files": [
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "walkthrough": "node test/fresh-install-walkthrough.test.js"
+  },
+  "keywords": [
+    "railway",
+    "mcp",
+    "model-context-protocol",
+    "codex",
+    "claude",
+    "gemini",
+    "autoauth"
+  ],
+  "author": "Atlas X AI",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anombyte93/railway-mcp-autoauth.git"
+  },
+  "bugs": {
+    "url": "https://github.com/anombyte93/railway-mcp-autoauth/issues"
+  },
+  "homepage": "https://github.com/anombyte93/railway-mcp-autoauth#readme"
+}
